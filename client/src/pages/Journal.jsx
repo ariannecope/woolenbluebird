@@ -39,18 +39,16 @@ function Journal() {
         />
       )}
 
-      {status === 'success' && entries.length === 0 && (
-        <EmptyState
-          title="Nothing here yet"
-          message="The first journal entry hasn't been written yet. Check back soon."
-        />
-      )}
-
-      {status === 'success' && entries.length > 0 && (
+      {status === 'success' && (
         <div className="card-grid">
-          {entries.map((entry) => (
-            <StoryCard key={entry.id} story={entry} />
-          ))}
+          {entries.length === 0 ? (
+            <EmptyState
+              title="Nothing here yet"
+              message="The first journal entry hasn't been written yet. Check back soon."
+            />
+          ) : (
+            entries.map((entry) => <StoryCard key={entry.id} story={entry} />)
+          )}
         </div>
       )}
     </section>

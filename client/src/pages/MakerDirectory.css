@@ -100,3 +100,14 @@
   position: relative;
   z-index: 2;
 }
+
+/* The empty state sits inside the quilt backdrop too now, so the
+   directory still looks finished while it's still small — spans the full
+   grid width rather than squeezing into one card column, and loses its
+   own opaque background so the quilt behind it stays visible. */
+.maker-directory .card-grid .state-message--empty {
+  grid-column: 1 / -1;
+  background-color: rgba(253, 251, 246, 0.55);
+  border-color: var(--quilt-stitch-color);
+  color: var(--color-ink);
+}

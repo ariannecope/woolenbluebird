@@ -86,34 +86,36 @@ function MakerDirectory() {
         />
       )}
 
-      {status === 'success' && makers.length === 0 && (
-        <EmptyState
-          title={
-            locationFilter || activeCategoryLabel
-              ? 'No makers match yet'
-              : 'The directory is just getting started'
-          }
-          message="New makers join the directory one introduction at a time. Check back soon, or help us grow it."
-        />
-      )}
-
-      {status === 'success' && makers.length > 0 && (
+      {status === 'success' && (
         <div className="card-grid">
-          {makers.map((maker) => (
-            <MakerCard key={maker.id} maker={maker} />
-          ))}
+          {makers.length === 0 ? (
+            <EmptyState
+              title={
+                locationFilter || activeCategoryLabel
+                  ? 'No makers match yet'
+                  : 'The directory is just getting started'
+              }
+              message="New makers join the directory one introduction at a time. Check back soon, or help us grow it."
+            />
+          ) : (
+            <>
+              {makers.map((maker) => (
+                <MakerCard key={maker.id} maker={maker} />
+              ))}
 
-          {hasMore && (
-            <p className="maker-directory__load-more">
-              <button
-                type="button"
-                className="button button--secondary"
-                onClick={loadMore}
-                disabled={loadingMore}
-              >
-                {loadingMore ? 'Loading…' : 'See More Makers'}
-              </button>
-            </p>
+              {hasMore && (
+                <p className="maker-directory__load-more">
+                  <button
+                    type="button"
+                    className="button button--secondary"
+                    onClick={loadMore}
+                    disabled={loadingMore}
+                  >
+                    {loadingMore ? 'Loading…' : 'See More Makers'}
+                  </button>
+                </p>
+              )}
+            </>
           )}
         </div>
       )}

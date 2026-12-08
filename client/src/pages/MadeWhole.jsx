@@ -63,36 +63,38 @@ function MadeWhole() {
         />
       )}
 
-      {status === "success" && stories.length === 0 && (
-        <EmptyState
-          title={
-            activeLabel
-              ? `No ${activeLabel.toLowerCase()} yet`
-              : "No stories yet"
-          }
-          message="Every good collection starts with one thread. Check back soon — we're just getting started."
-        />
-      )}
-
-      {status === "success" && stories.length > 0 && (
+      {status === "success" && (
         <div className="made-whole__quilt">
-          <div className="made-whole__grid">
-            {stories.map((story) => (
-              <StoryCard key={story.id} story={story} />
-            ))}
-          </div>
+          {stories.length === 0 ? (
+            <EmptyState
+              title={
+                activeLabel
+                  ? `No ${activeLabel.toLowerCase()} yet`
+                  : "No stories yet"
+              }
+              message="Every good collection starts with one thread. Check back soon — we're just getting started."
+            />
+          ) : (
+            <>
+              <div className="made-whole__grid">
+                {stories.map((story) => (
+                  <StoryCard key={story.id} story={story} />
+                ))}
+              </div>
 
-          {hasMore && (
-            <p className="made-whole__load-more">
-              <button
-                type="button"
-                className="button button--secondary"
-                onClick={loadMore}
-                disabled={loadingMore}
-              >
-                {loadingMore ? 'Loading…' : 'See More Stories'}
-              </button>
-            </p>
+              {hasMore && (
+                <p className="made-whole__load-more">
+                  <button
+                    type="button"
+                    className="button button--secondary"
+                    onClick={loadMore}
+                    disabled={loadingMore}
+                  >
+                    {loadingMore ? 'Loading…' : 'See More Stories'}
+                  </button>
+                </p>
+              )}
+            </>
           )}
         </div>
       )}
