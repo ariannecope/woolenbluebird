@@ -27,15 +27,34 @@
 
 @media (max-width: 40rem) {
   .gather__intro-row {
-    flex-direction: column;
     /* align-items: center (above) centers the bird when this stacks into
        a column on mobile; the other pages' intro rows use flex-start, so
        override back to that here to match their left-justified bird. */
     align-items: flex-start;
+    flex-wrap: wrap;
   }
 
   .gather__bird {
-    height: 15.4rem;
+    height: 6rem;
+  }
+
+  /* display: contents makes .gather__intro-text's own box disappear for
+     layout purposes, so its children (h1, tagline, paragraph) become
+     direct flex items of .gather__intro-row alongside the bird image,
+     instead of being confined to their own column beneath it. Each one
+     defaults to full row width (wrapping onto its own line) except the
+     heading, which is left free to share the bird's line. */
+  .gather__intro-text {
+    display: contents;
+  }
+
+  .gather__intro-text > * {
+    flex-basis: 100%;
+  }
+
+  .gather__intro-text > h1 {
+    flex: 1 1 auto;
+    min-width: 0;
   }
 }
 
