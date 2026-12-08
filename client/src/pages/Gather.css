@@ -28,6 +28,10 @@
 @media (max-width: 40rem) {
   .gather__intro-row {
     flex-direction: column;
+    /* align-items: center (above) centers the bird when this stacks into
+       a column on mobile; the other pages' intro rows use flex-start, so
+       override back to that here to match their left-justified bird. */
+    align-items: flex-start;
   }
 
   .gather__bird {
