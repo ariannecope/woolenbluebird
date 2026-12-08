@@ -25,6 +25,12 @@
   text-align: center;
 }
 
+@media (max-width: 40rem) {
+  .hero {
+    margin-block: calc(var(--space-lg) / 2);
+  }
+}
+
 .hero::before {
   content: "";
   position: absolute;
@@ -210,6 +216,14 @@
   text-align: center;
 }
 
+@media (max-width: 40rem) {
+  /* Only the bottom half — this is the space above the nest image
+     (home__nest) that follows, which has no top margin of its own. */
+  .mission {
+    padding-bottom: calc(var(--space-2xl) / 2);
+  }
+}
+
 /* FeaturedStories has no CSS file of its own (it only uses shared
    .content-section classes), so its heading is scoped here instead —
    this is the only page that renders it. */
@@ -270,6 +284,12 @@
      section rather than changing that shared token elsewhere. */
   color: #eef3f8;
   text-align: center;
+}
+
+@media (max-width: 40rem) {
+  .share-cta {
+    margin-block: calc(var(--space-2xl) / 2);
+  }
 }
 
 .share-cta h2 {
