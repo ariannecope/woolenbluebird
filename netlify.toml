@@ -1,3 +1,12 @@
 [build]
   command = "npm ci && npm run build --workspace client"
   publish = "client/dist"
+
+# This is a React Router SPA — every page route only exists as client-side
+# JavaScript, not a real file. Without this, a direct link, bookmark, or
+# page refresh on any route other than "/" hits Netlify's server fresh and
+# 404s; React Router only ever takes over once index.html has loaded.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
