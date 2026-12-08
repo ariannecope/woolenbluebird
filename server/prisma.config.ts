@@ -11,7 +11,14 @@ export default defineConfig({
     seed: "node --experimental-strip-types prisma/seed.js",
   },
   engine: "classic",
+  // This `datasource` block overwrites schema.prisma's own datasource url
+  // (and directUrl) for CLI commands — per @prisma/config's own types, a
+  // classic-engine `datasource` here replaces the schema file's url-like
+  // attributes rather than merging with them. directUrl must be set here
+  // too, or migrate commands silently fall back to the pooled url, which
+  // Neon's transaction-mode pooler doesn't reliably support for migrations.
   datasource: {
     url: env("DATABASE_URL"),
+    directUrl: env("DATABASE_URL_UNPOOLED"),
   },
 });
