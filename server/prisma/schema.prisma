@@ -10,8 +10,13 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  // DATABASE_URL is Neon's pooled (PgBouncer) connection string, used by
+  // the app at runtime. directUrl is the unpooled connection, used only by
+  // Prisma Migrate — migrations run DDL and need a direct connection,
+  // which a transaction-mode pooler doesn't reliably support.
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
 }
 
 // ---------------------------------------------------------------------------
