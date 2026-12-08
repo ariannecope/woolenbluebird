@@ -2,10 +2,15 @@ node_modules
 .DS_Store
 *.log
 
-# Environment files may contain local secrets — only .env.example is committed
+# Environment files may contain local secrets — only .env.example is committed.
+# client/.env.production is also committed: it holds only the public
+# production API URL (not a secret), checked in so the Netlify build has it
+# regardless of the dashboard's own environment-variable configuration.
 .env
 .env.*
 !.env.example
+!client/.env.production
 
 # Generated Prisma client output (regenerated via `npm run prisma:generate`)
 server/src/generated/
+.neon
