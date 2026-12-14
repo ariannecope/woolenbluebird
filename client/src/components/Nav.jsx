@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import ThemeToggle from './ThemeToggle.jsx'
 import nestImage from '../pages/images/nest.png'
@@ -13,8 +14,34 @@ const links = [
 ]
 
 function Nav() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const headerRef = useRef(null)
+
+  // Closes the mobile menu on an outside click or Escape — a no-op on
+  // desktop, where the menu is never "open" to begin with.
+  useEffect(() => {
+    if (!menuOpen) return
+
+    function handlePointerDown(event) {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setMenuOpen(false)
+      }
+    }
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [menuOpen])
+
   return (
-    <header className="site-header">
+    <header className="site-header" ref={headerRef}>
       <div className="container site-header__inner">
         <div className="site-header__brand-group">
           <img src={nestImage} alt="" className="site-header__nest" />
@@ -22,7 +49,26 @@ function Nav() {
             Woolen Bluebird
           </NavLink>
         </div>
-        <nav aria-label="Primary">
+
+        <div className="site-header__controls">
+          <button
+            type="button"
+            className="site-header__menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="primary-nav"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span className="site-header__menu-icon" aria-hidden="true" />
+          </button>
+          <ThemeToggle />
+        </div>
+
+        <nav
+          aria-label="Primary"
+          id="primary-nav"
+          className={`site-header__nav${menuOpen ? ' is-open' : ''}`}
+        >
           <ul className="site-nav">
             {links.map((link) => (
               <li key={link.to}>
@@ -31,6 +77,7 @@ function Nav() {
                   className={({ isActive }) =>
                     isActive ? 'site-nav__link is-active' : 'site-nav__link'
                   }
+                  onClick={() => setMenuOpen(false)}
                 >
                   {link.label}
                 </NavLink>
@@ -38,7 +85,6 @@ function Nav() {
             ))}
           </ul>
         </nav>
-        <ThemeToggle />
       </div>
     </header>
   )

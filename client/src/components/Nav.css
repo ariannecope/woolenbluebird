@@ -49,6 +49,88 @@
   text-decoration: none;
 }
 
+.site-header__nav {
+  /* Desktop: sits between the brand and the controls group, in document
+     order already — order is only needed so the mobile override below
+     can move it without disturbing .site-header__controls. */
+  order: 1;
+}
+
+.site-header__controls {
+  order: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Hidden on desktop — the full link list is always visible there, so
+   there's nothing to toggle. */
+.site-header__menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.site-header__menu-toggle:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* A hamburger drawn from three bars (the span itself plus a ::before and
+   ::after), rather than an icon asset — matches the toggle's open/closed
+   state directly off aria-expanded, so the icon and the accessible state
+   can't drift out of sync. Morphs into an X when open. */
+.site-header__menu-icon,
+.site-header__menu-icon::before,
+.site-header__menu-icon::after {
+  display: block;
+  width: 1.35rem;
+  height: 2px;
+  background-color: var(--color-text);
+  border-radius: 1px;
+  transition: transform 0.2s ease, opacity 0.2s ease, top 0.2s ease;
+}
+
+.site-header__menu-icon {
+  position: relative;
+}
+
+.site-header__menu-icon::before,
+.site-header__menu-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.site-header__menu-icon::before {
+  top: -0.4rem;
+}
+
+.site-header__menu-icon::after {
+  top: 0.4rem;
+}
+
+.site-header__menu-toggle[aria-expanded="true"] .site-header__menu-icon {
+  background-color: transparent;
+}
+
+.site-header__menu-toggle[aria-expanded="true"] .site-header__menu-icon::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.site-header__menu-toggle[aria-expanded="true"] .site-header__menu-icon::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
 .site-nav {
   display: flex;
   flex-wrap: wrap;
@@ -77,8 +159,35 @@
 }
 
 @media (max-width: 40rem) {
-  .site-header__inner {
+  .site-header__menu-toggle {
+    display: inline-flex;
+  }
+
+  /* Controls (hamburger + theme toggle) share the top row with the brand;
+     the nav moves to order 3 and takes the full row width so it falls
+     onto its own line below, collapsed by default. */
+  .site-header__controls {
+    order: 1;
+  }
+
+  .site-header__nav {
+    order: 3;
+    flex-basis: 100%;
+    display: none;
+    padding-top: var(--space-sm);
+  }
+
+  .site-header__nav.is-open {
+    display: block;
+  }
+
+  .site-nav {
     flex-direction: column;
-    align-items: flex-start;
+    gap: var(--space-xs);
+  }
+
+  .site-nav__link {
+    display: block;
+    padding: var(--space-xs) 0;
   }
 }
